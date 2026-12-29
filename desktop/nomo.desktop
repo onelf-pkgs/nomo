@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Nomo
+GenericName=Markdown Editor
+Comment=Native Markdown editor
+Keywords=markdown;editor;text;notes;writing;
+Exec=nomo %F
+Icon=nomo
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/markdown;text/plain;application/json;
+StartupNotify=true
+StartupWMClass=com.nomo.desktop

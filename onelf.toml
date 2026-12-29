@@ -1,0 +1,35 @@
+# The onelf recipe for the assembled tree: build.sh copies this into
+# the tree root and exports what the ${...} placeholders name, which
+# onelf expands when it loads the recipe.
+#
+# Nomo is a GPUI application: it links only the XCB/XKB libraries and
+# reaches Wayland, Vulkan and EGL through dlopen. GL and Vulkan are the
+# host's, or the pinned gl-vulkan build's on hosts without a usable
+# stack. Its exporters are built in, so it needs no shared set.
+[package]
+name = "nomo"
+command = "bin/nomo"
+version = "${NOMO_VERSION}"
+description = "A fast native Markdown editor with WYSIWYG, source and split views"
+license = "AGPL-3.0-or-later"
+homepage = "https://nomo-md.github.io"
+working-dir = "inherit"
+exclude = ["onelf.toml"]
+
+[bundle]
+strip = true
+
+# The bundled lavapipe ICD joins the host's drivers last, so a real
+# GPU still wins and the software driver is only the fallback.
+[env]
+VK_ADD_DRIVER_FILES = "${ONELF_DIR}/share/vulkan-lvp/lvp_icd.json"
+
+[compression]
+level = 22
+payload = "stipple"
+
+# GL and Vulkan for hosts whose own stack is missing or unusable,
+# fetched and verified at launch.
+[sysroot]
+platform-url = "${GL_URL}"
+platform-hash = "${GL_BLAKE3}"
